@@ -1,0 +1,400 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+}
+
+/* Custom smooth scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.4);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.6);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.4);
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.6);
+}
+
+/* Animations optimized for software and CPU rasterization */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleUp {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.15s ease-out forwards;
+}
+
+.animate-scale-up {
+  animation: scaleUp 0.16s ease-out forwards;
+}
+
+/* FundTracer Splash Screen Choreography */
+@keyframes fundtracerCrestEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fundtracerDrawCurve {
+  from {
+    stroke-dashoffset: 84;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fundtracerDrawArrow {
+  from {
+    stroke-dashoffset: 24;
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes fundtracerApexGlow {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  55% {
+    opacity: 0.45;
+    transform: scale(1.15);
+  }
+  100% {
+    opacity: 0.24;
+    transform: scale(1);
+  }
+}
+
+@keyframes fundtracerApexDot {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fundtracerReveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fundtracerProgressGlide {
+  0% {
+    width: 0%;
+  }
+  40% {
+    width: 58%;
+  }
+  80% {
+    width: 88%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+.fundtracer-crest-enter {
+  animation: fundtracerCrestEnter 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.fundtracer-curve-path {
+  stroke-dasharray: 84;
+  stroke-dashoffset: 84;
+  animation: fundtracerDrawCurve 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.14s forwards;
+}
+
+.fundtracer-arrow-path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  opacity: 0;
+  animation: fundtracerDrawArrow 0.42s cubic-bezier(0.16, 1, 0.3, 1) 0.72s forwards;
+}
+
+.fundtracer-apex-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: fundtracerApexGlow 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.85s forwards;
+}
+
+.fundtracer-apex-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: fundtracerApexDot 0.32s cubic-bezier(0.16, 1, 0.3, 1) 0.86s forwards;
+}
+
+.fundtracer-wordmark-enter {
+  opacity: 0;
+  animation: fundtracerReveal 0.58s cubic-bezier(0.16, 1, 0.3, 1) 0.24s forwards;
+}
+
+.fundtracer-subtitle-enter {
+  opacity: 0;
+  animation: fundtracerReveal 0.58s cubic-bezier(0.16, 1, 0.3, 1) 0.38s forwards;
+}
+
+.fundtracer-rail-enter {
+  opacity: 0;
+  animation: fundtracerReveal 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.44s forwards;
+}
+
+.fundtracer-progress-bar {
+  width: 0%;
+  animation: fundtracerProgressGlide 1.55s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fundtracer-curve-path,
+  .fundtracer-arrow-path {
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
+  }
+  .fundtracer-crest-enter,
+  .fundtracer-apex-dot,
+  .fundtracer-wordmark-enter,
+  .fundtracer-subtitle-enter,
+  .fundtracer-rail-enter {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .fundtracer-apex-halo {
+    opacity: 0.24 !important;
+    transform: none !important;
+  }
+  .fundtracer-progress-bar {
+    width: 100% !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Accent Color Themes */
+/* 1. Blue (Océano) */
+[data-accent="blue"] .bg-purple-600 { background-color: #2563eb !important; }
+[data-accent="blue"] .hover\:bg-purple-700:hover { background-color: #1d4ed8 !important; }
+[data-accent="blue"] .text-purple-600 { color: #2563eb !important; }
+[data-accent="blue"] .text-purple-700 { color: #1d4ed8 !important; }
+[data-accent="blue"] .text-purple-400 { color: #60a5fa !important; }
+[data-accent="blue"] .text-purple-300 { color: #93c5fd !important; }
+[data-accent="blue"] .text-purple-650 { color: #2563eb !important; }
+[data-accent="blue"] .text-purple-450 { color: #60a5fa !important; }
+[data-accent="blue"] .bg-purple-50 { background-color: #eff6ff !important; }
+[data-accent="blue"] .bg-purple-100 { background-color: #dbeafe !important; }
+[data-accent="blue"] .border-purple-500 { border-color: #3b82f6 !important; }
+[data-accent="blue"] .border-purple-600 { border-color: #2563eb !important; }
+[data-accent="blue"] .border-purple-200 { border-color: #bfdbfe !important; }
+[data-accent="blue"] .focus\:ring-purple-500:focus { --tw-ring-color: #3b82f6 !important; }
+[data-accent="blue"] .dark .dark\:bg-purple-950\/50, [data-accent="blue"].dark .dark\:bg-purple-950\/50 { background-color: rgba(30, 58, 138, 0.5) !important; }
+[data-accent="blue"] .dark .dark\:bg-purple-950\/40, [data-accent="blue"].dark .dark\:bg-purple-950\/40 { background-color: rgba(30, 58, 138, 0.4) !important; }
+[data-accent="blue"] .dark .dark\:bg-purple-950\/30, [data-accent="blue"].dark .dark\:bg-purple-950\/30 { background-color: rgba(30, 58, 138, 0.3) !important; }
+[data-accent="blue"] .dark .dark\:text-purple-400, [data-accent="blue"].dark .dark\:text-purple-400 { color: #60a5fa !important; }
+[data-accent="blue"] .dark .dark\:text-purple-300, [data-accent="blue"].dark .dark\:text-purple-300 { color: #93c5fd !important; }
+
+/* 2. Emerald (Esmeralda) */
+[data-accent="emerald"] .bg-purple-600 { background-color: #059669 !important; }
+[data-accent="emerald"] .hover\:bg-purple-700:hover { background-color: #047857 !important; }
+[data-accent="emerald"] .text-purple-600 { color: #059669 !important; }
+[data-accent="emerald"] .text-purple-700 { color: #047857 !important; }
+[data-accent="emerald"] .text-purple-400 { color: #34d399 !important; }
+[data-accent="emerald"] .text-purple-300 { color: #6ee7b7 !important; }
+[data-accent="emerald"] .text-purple-650 { color: #059669 !important; }
+[data-accent="emerald"] .text-purple-450 { color: #34d399 !important; }
+[data-accent="emerald"] .bg-purple-50 { background-color: #ecfdf5 !important; }
+[data-accent="emerald"] .bg-purple-100 { background-color: #d1fae5 !important; }
+[data-accent="emerald"] .border-purple-500 { border-color: #10b981 !important; }
+[data-accent="emerald"] .border-purple-600 { border-color: #059669 !important; }
+[data-accent="emerald"] .border-purple-200 { border-color: #a7f3d0 !important; }
+[data-accent="emerald"] .focus\:ring-purple-500:focus { --tw-ring-color: #10b981 !important; }
+[data-accent="emerald"] .dark .dark\:bg-purple-950\/50, [data-accent="emerald"].dark .dark\:bg-purple-950\/50 { background-color: rgba(6, 78, 59, 0.5) !important; }
+[data-accent="emerald"] .dark .dark\:bg-purple-950\/40, [data-accent="emerald"].dark .dark\:bg-purple-950\/40 { background-color: rgba(6, 78, 59, 0.4) !important; }
+[data-accent="emerald"] .dark .dark\:bg-purple-950\/30, [data-accent="emerald"].dark .dark\:bg-purple-950\/30 { background-color: rgba(6, 78, 59, 0.3) !important; }
+[data-accent="emerald"] .dark .dark\:text-purple-400, [data-accent="emerald"].dark .dark\:text-purple-400 { color: #34d399 !important; }
+[data-accent="emerald"] .dark .dark\:text-purple-300, [data-accent="emerald"].dark .dark\:text-purple-300 { color: #6ee7b7 !important; }
+
+/* 3. Amber (Ámbar / Oro) */
+[data-accent="amber"] .bg-purple-600 { background-color: #d97706 !important; }
+[data-accent="amber"] .hover\:bg-purple-700:hover { background-color: #b45309 !important; }
+[data-accent="amber"] .text-purple-600 { color: #d97706 !important; }
+[data-accent="amber"] .text-purple-700 { color: #b45309 !important; }
+[data-accent="amber"] .text-purple-400 { color: #fbbf24 !important; }
+[data-accent="amber"] .text-purple-300 { color: #fde68a !important; }
+[data-accent="amber"] .text-purple-650 { color: #d97706 !important; }
+[data-accent="amber"] .text-purple-450 { color: #fbbf24 !important; }
+[data-accent="amber"] .bg-purple-50 { background-color: #fffbeb !important; }
+[data-accent="amber"] .bg-purple-100 { background-color: #fef3c7 !important; }
+[data-accent="amber"] .border-purple-500 { border-color: #f59e0b !important; }
+[data-accent="amber"] .border-purple-600 { border-color: #d97706 !important; }
+[data-accent="amber"] .border-purple-200 { border-color: #fde68a !important; }
+[data-accent="amber"] .focus\:ring-purple-500:focus { --tw-ring-color: #f59e0b !important; }
+[data-accent="amber"] .dark .dark\:bg-purple-950\/50, [data-accent="amber"].dark .dark\:bg-purple-950\/50 { background-color: rgba(120, 53, 15, 0.5) !important; }
+[data-accent="amber"] .dark .dark\:bg-purple-950\/40, [data-accent="amber"].dark .dark\:bg-purple-950\/40 { background-color: rgba(120, 53, 15, 0.4) !important; }
+[data-accent="amber"] .dark .dark\:bg-purple-950\/30, [data-accent="amber"].dark .dark\:bg-purple-950\/30 { background-color: rgba(120, 53, 15, 0.3) !important; }
+[data-accent="amber"] .dark .dark\:text-purple-400, [data-accent="amber"].dark .dark\:text-purple-400 { color: #fbbf24 !important; }
+[data-accent="amber"] .dark .dark\:text-purple-300, [data-accent="amber"].dark .dark\:text-purple-300 { color: #fde68a !important; }
+
+/* 4. Rose (Carmesí / Fresa) */
+[data-accent="rose"] .bg-purple-600 { background-color: #e11d48 !important; }
+[data-accent="rose"] .hover\:bg-purple-700:hover { background-color: #be123c !important; }
+[data-accent="rose"] .text-purple-600 { color: #e11d48 !important; }
+[data-accent="rose"] .text-purple-700 { color: #be123c !important; }
+[data-accent="rose"] .text-purple-400 { color: #fb7185 !important; }
+[data-accent="rose"] .text-purple-300 { color: #fecdd3 !important; }
+[data-accent="rose"] .text-purple-650 { color: #e11d48 !important; }
+[data-accent="rose"] .text-purple-450 { color: #fb7185 !important; }
+[data-accent="rose"] .bg-purple-50 { background-color: #fff1f2 !important; }
+[data-accent="rose"] .bg-purple-100 { background-color: #ffe4e6 !important; }
+[data-accent="rose"] .border-purple-500 { border-color: #f43f5e !important; }
+[data-accent="rose"] .border-purple-600 { border-color: #e11d48 !important; }
+[data-accent="rose"] .border-purple-200 { border-color: #fecdd3 !important; }
+[data-accent="rose"] .focus\:ring-purple-500:focus { --tw-ring-color: #f43f5e !important; }
+[data-accent="rose"] .dark .dark\:bg-purple-950\/50, [data-accent="rose"].dark .dark\:bg-purple-950\/50 { background-color: rgba(136, 19, 55, 0.5) !important; }
+[data-accent="rose"] .dark .dark\:bg-purple-950\/40, [data-accent="rose"].dark .dark\:bg-purple-950\/40 { background-color: rgba(136, 19, 55, 0.4) !important; }
+[data-accent="rose"] .dark .dark\:bg-purple-950\/30, [data-accent="rose"].dark .dark\:bg-purple-950\/30 { background-color: rgba(136, 19, 55, 0.3) !important; }
+[data-accent="rose"] .dark .dark\:text-purple-400, [data-accent="rose"].dark .dark\:text-purple-400 { color: #fb7185 !important; }
+[data-accent="rose"] .dark .dark\:text-purple-300, [data-accent="rose"].dark .dark\:text-purple-300 { color: #fecdd3 !important; }
+
+/* 5. Cyan (Cian / Neón) */
+[data-accent="cyan"] .bg-purple-600 { background-color: #0891b2 !important; }
+[data-accent="cyan"] .hover\:bg-purple-700:hover { background-color: #0e7490 !important; }
+[data-accent="cyan"] .text-purple-600 { color: #0891b2 !important; }
+[data-accent="cyan"] .text-purple-700 { color: #0e7490 !important; }
+[data-accent="cyan"] .text-purple-400 { color: #22d3ee !important; }
+[data-accent="cyan"] .text-purple-300 { color: #a5f3fc !important; }
+[data-accent="cyan"] .text-purple-650 { color: #0891b2 !important; }
+[data-accent="cyan"] .text-purple-450 { color: #22d3ee !important; }
+[data-accent="cyan"] .bg-purple-50 { background-color: #ecfeff !important; }
+[data-accent="cyan"] .bg-purple-100 { background-color: #cffafe !important; }
+[data-accent="cyan"] .border-purple-500 { border-color: #06b6d4 !important; }
+[data-accent="cyan"] .border-purple-600 { border-color: #0891b2 !important; }
+[data-accent="cyan"] .border-purple-200 { border-color: #a5f3fc !important; }
+[data-accent="cyan"] .focus\:ring-purple-500:focus { --tw-ring-color: #06b6d4 !important; }
+[data-accent="cyan"] .dark .dark\:bg-purple-950\/50, [data-accent="cyan"].dark .dark\:bg-purple-950\/50 { background-color: rgba(22, 78, 99, 0.5) !important; }
+[data-accent="cyan"] .dark .dark\:bg-purple-950\/40, [data-accent="cyan"].dark .dark\:bg-purple-950\/40 { background-color: rgba(22, 78, 99, 0.4) !important; }
+[data-accent="cyan"] .dark .dark\:bg-purple-950\/30, [data-accent="cyan"].dark .dark\:bg-purple-950\/30 { background-color: rgba(22, 78, 99, 0.3) !important; }
+[data-accent="cyan"] .dark .dark\:text-purple-400, [data-accent="cyan"].dark .dark\:text-purple-400 { color: #22d3ee !important; }
+[data-accent="cyan"] .dark .dark\:text-purple-300, [data-accent="cyan"].dark .dark\:text-purple-300 { color: #a5f3fc !important; }
+
+/* 6. Orange (Naranja Sunset) */
+[data-accent="orange"] .bg-purple-600 { background-color: #ea580c !important; }
+[data-accent="orange"] .hover\:bg-purple-700:hover { background-color: #c2410c !important; }
+[data-accent="orange"] .text-purple-600 { color: #ea580c !important; }
+[data-accent="orange"] .text-purple-700 { color: #c2410c !important; }
+[data-accent="orange"] .text-purple-400 { color: #fb923c !important; }
+[data-accent="orange"] .text-purple-300 { color: #fed7aa !important; }
+[data-accent="orange"] .text-purple-650 { color: #ea580c !important; }
+[data-accent="orange"] .text-purple-450 { color: #fb923c !important; }
+[data-accent="orange"] .bg-purple-50 { background-color: #fff7ed !important; }
+[data-accent="orange"] .bg-purple-100 { background-color: #ffedd5 !important; }
+[data-accent="orange"] .border-purple-500 { border-color: #f97316 !important; }
+[data-accent="orange"] .border-purple-600 { border-color: #ea580c !important; }
+[data-accent="orange"] .border-purple-200 { border-color: #fed7aa !important; }
+[data-accent="orange"] .focus\:ring-purple-500:focus { --tw-ring-color: #f97316 !important; }
+[data-accent="orange"] .dark .dark\:bg-purple-950\/50, [data-accent="orange"].dark .dark\:bg-purple-950\/50 { background-color: rgba(124, 45, 18, 0.5) !important; }
+[data-accent="orange"] .dark .dark\:bg-purple-950\/40, [data-accent="orange"].dark .dark\:bg-purple-950\/40 { background-color: rgba(124, 45, 18, 0.4) !important; }
+[data-accent="orange"] .dark .dark\:bg-purple-950\/30, [data-accent="orange"].dark .dark\:bg-purple-950\/30 { background-color: rgba(124, 45, 18, 0.3) !important; }
+[data-accent="orange"] .dark .dark\:text-purple-400, [data-accent="orange"].dark .dark\:text-purple-400 { color: #fb923c !important; }
+[data-accent="orange"] .dark .dark\:text-purple-300, [data-accent="orange"].dark .dark\:text-purple-300 { color: #fed7aa !important; }
+
+/* Print Media Styles */
+@media print {
+  body {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 11pt;
+  }
+
+  /* Hide navigation, header, sidebar and buttons on print */
+  aside,
+  header,
+  .print\:hidden {
+    display: none !important;
+  }
+
+  /* Hide main app container when printing a portal modal report */
+  body:has(#printable-fiscal-report) #root,
+  body:has(#printable-modelo-130) #root {
+    display: none !important;
+  }
+
+  /* Ensure report documents fill print page */
+  #printable-fiscal-report,
+  #printable-modelo-130 {
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    color: #000000 !important;
+  }
+
+  #printable-fiscal-report table,
+  #printable-modelo-130 table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+  }
+
+  #printable-fiscal-report th,
+  #printable-fiscal-report td,
+  #printable-modelo-130 th,
+  #printable-modelo-130 td {
+    border: 1px solid #cbd5e1 !important;
+    padding: 6px 8px !important;
+    color: #000000 !important;
+  }
+
+  #printable-fiscal-report th,
+  #printable-modelo-130 th {
+    background-color: #f1f5f9 !important;
+  }
+}
